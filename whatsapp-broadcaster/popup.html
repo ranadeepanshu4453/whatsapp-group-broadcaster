@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WhatsApp Broadcaster</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="mark">W</div>
+      <div><h1>WhatsApp Broadcaster</h1><p>Group message queue</p></div>
+    </header>
+
+    <section class="picker">
+      <div class="picker-head"><strong>Your groups</strong><span id="scanInfo">Not scanned yet</span></div>
+      <button id="scan" class="secondary full" type="button">⟳ Scan my WhatsApp groups</button>
+      <div id="pickerBody" hidden>
+        <input id="filter" type="search" placeholder="Filter groups…" autocomplete="off">
+        <div class="bulk"><button id="selAll" class="link" type="button">Select shown</button><button id="selNone" class="link" type="button">Clear shown</button><span id="selCount"></span></div>
+        <div id="list" class="list"></div>
+      </div>
+    </section>
+
+    <label for="groups">Selected groups <span>One per line (also editable)</span></label>
+    <button id="addCurrent" class="secondary full" type="button">＋ Add currently open WhatsApp chat</button>
+    <textarea id="groups" rows="4" placeholder="Marketing Team&#10;Operations Team"></textarea>
+
+    <label for="message">Message <span>Ctrl+B bold · Ctrl+I italic</span></label>
+    <div class="fmt" role="toolbar" aria-label="Formatting">
+      <button type="button" data-fmt="bold" title="Bold (*text*)"><b>B</b></button>
+      <button type="button" data-fmt="italic" title="Italic (_text_)"><i>I</i></button>
+      <button type="button" data-fmt="strike" title="Strikethrough (~text~)"><s>S</s></button>
+      <button type="button" data-fmt="mono" title="Monospace (```text```)">&lt;/&gt;</button>
+      <button type="button" data-fmt="bullet" title="Bulleted list">&bull; List</button>
+      <button type="button" data-fmt="number" title="Numbered list">1. List</button>
+      <button type="button" data-fmt="quote" title="Quote">&gt; Quote</button>
+    </div>
+    <textarea id="message" rows="7" placeholder="Write your message here..."></textarea>
+
+    <div class="actions">
+      <button id="save" class="secondary">Save queue</button>
+      <button id="start" class="primary">Start queue</button>
+    </div>
+
+    <section class="queue">
+      <div class="queue-head">
+        <h2>Broadcast queue</h2>
+        <span id="count">0 groups</span>
+      </div>
+      <div id="status" class="status">Add groups and a message to begin.</div>
+      <div id="current" class="current"></div>
+      <label class="auto"><input id="auto" type="checkbox" checked> Auto-fill next group after I press Send</label>
+      <button id="fill" class="primary full" type="button" disabled>Open group &amp; fill message</button>
+      <div class="actions">
+        <button id="copy" class="secondary" disabled>Copy message</button>
+        <button id="skip" class="secondary" disabled>Skip</button>
+        <button id="next" class="primary" disabled>Mark sent &amp; next</button>
+      </div>
+      <button id="open" class="link" type="button">Open WhatsApp Web</button>
+    </section>
+    <p class="note">This extension does not send messages automatically. Select the group in WhatsApp Web, review the message, and send it yourself. Only mark a group sent after you have sent the message.</p>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="popup.js" defer></script>
+</body>
+</html>
